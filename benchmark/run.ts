@@ -1,7 +1,8 @@
-// Reads the 40 phrases in dates.json with this package and with chrono-node's Portuguese locale.
+// Reads dates.json with this package and chrono-node, and numbers.json with this package and Microsoft Recognizers.
 import { readFileSync } from 'node:fs'
+import recognizers from '@microsoft/recognizers-text-number'
 import * as chrono from 'chrono-node'
-import { parseDate } from '../src/index.ts'
+import { parseDate, parseNumber } from '../src/index.ts'
 
 process.env.TZ = 'America/Sao_Paulo'
 const now = new Date('2026-12-29T10:00:00-03:00')
@@ -25,3 +26,16 @@ for (const [text, expected] of cases) {
   else score.chrono[right(theirs) ? 'right' : 'wrong']++
 }
 console.table(score)
+
+const amounts: [string, number][] = JSON.parse(readFileSync(new URL('numbers.json', import.meta.url), 'utf8'))
+const numbers = { ours: { right: 0, wrong: 0, asked: 0, nothing: 0 }, microsoft: { right: 0, wrong: 0, asked: 0, nothing: 0 } }
+for (const [text, expected] of amounts) {
+  const ours = parseNumber(text)
+  if (ours.status === 'none') numbers.ours.nothing++
+  else if (ours.status === 'ambiguous') numbers.ours.asked++
+  else numbers.ours[ours.value === expected ? 'right' : 'wrong']++
+  const theirs = recognizers.recognizeNumber(text, 'pt-br').map((r) => Number(String(r.resolution?.['value']).replace(',', '.')))
+  if (!theirs.length) numbers.microsoft.nothing++
+  else numbers.microsoft[theirs.length === 1 && theirs[0] === expected ? 'right' : 'wrong']++
+}
+console.table(numbers)

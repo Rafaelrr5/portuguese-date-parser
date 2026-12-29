@@ -35,7 +35,7 @@ const SCALE: Record<string, number> = {
   mil: 1e3, k: 1e3, mi: 1e6, milhao: 1e6, milhoes: 1e6, bi: 1e9, bilhao: 1e9, bilhoes: 1e9,
 }
 const PACK: Record<string, number> = {
-  duzia: 12, duzias: 12, dezena: 10, dezenas: 10, cento: 100, centos: 100, milheiro: 1e3, milheiros: 1e3,
+  duzia: 12, duzias: 12, dezena: 10, dezenas: 10, centena: 100, centenas: 100, cento: 100, centos: 100, milheiro: 1e3, milheiros: 1e3,
 }
 const MONEY: Record<string, 'BRL' | 'USD' | 'EUR'> = {
   real: 'BRL', reais: 'BRL', conto: 'BRL', contos: 'BRL', pila: 'BRL', pilas: 'BRL', pau: 'BRL', paus: 'BRL', brl: 'BRL',

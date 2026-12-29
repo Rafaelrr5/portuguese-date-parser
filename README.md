@@ -32,7 +32,7 @@ No dependencies. Works in Node.js 20.19 or newer and in browsers. Types are incl
 - AI agents: let the model pass the person's words to a tool and let code do the date math.
 - Forms and imports with free text such as "R$ 1.234,56" or "2 mil".
 
-For dates in many languages, use [chrono-node](https://www.npmjs.com/package/chrono-node). For CPF, CNPJ, CEP and boletos, use [@brazilian-utils/brazilian-utils](https://www.npmjs.com/package/@brazilian-utils/brazilian-utils).
+For numbers in many languages, use [@microsoft/recognizers-text-number](https://www.npmjs.com/package/@microsoft/recognizers-text-number). For dates in many languages, use [chrono-node](https://www.npmjs.com/package/chrono-node). For CPF, CNPJ, CEP and boletos, use [@brazilian-utils/brazilian-utils](https://www.npmjs.com/package/@brazilian-utils/brazilian-utils).
 
 ## What it reads
 
@@ -125,17 +125,27 @@ Returns every number in the text, in order. It takes the usual Brazilian reading
 
 - It does not read verb tense: "ela veio em março" gives next March.
 - It does not know holidays ("Natal") or vague words ("daqui a pouco").
+- "menos dez" is read as 10. "-10" is read as -10.
 - "de sexta a domingo" gives the two days as options, not a range.
 - It is written for Brazil. European Portuguese mostly works but has no tests.
 
 ## Benchmark
 
-40 common phrases, read by this package and by the Portuguese locale of chrono-node 2.10.3. The maintainer wrote the phrases, so read it as a comparison of coverage, not as an accuracy rate. Run it with `npm run benchmark`.
+The maintainer wrote the phrases and built the package against them, so read this as a comparison of coverage, not as an accuracy rate. Run it with `npm run benchmark`.
+
+40 date phrases, next to the Portuguese locale of chrono-node 2.10.3:
 
 | | Right | Wrong | Asked | Nothing found |
 | --- | --- | --- | --- | --- |
 | portuguese-date-parser | 38 | 1 | 1 | 0 |
 | chrono-node (`chrono.pt`) | 6 | 22 | 0 | 12 |
+
+20 number and money phrases, next to @microsoft/recognizers-text-number 1.3.1:
+
+| | Right | Wrong | Asked | Nothing found |
+| --- | --- | --- | --- | --- |
+| portuguese-date-parser | 18 | 0 | 2 | 0 |
+| @microsoft/recognizers-text-number | 12 | 6 | 0 | 2 |
 
 ## Em português
 

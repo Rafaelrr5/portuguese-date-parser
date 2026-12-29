@@ -1,7 +1,7 @@
 {
   "name": "portuguese-date-parser",
   "version": "0.1.0",
-  "description": "Parse dates, times, numbers and money written in Brazilian Portuguese (pt-BR): \"amanhã às 15h\", \"sexta que vem\", \"mil e quinhentos reais\", \"meia dúzia\". Natural language parser for WhatsApp bots, chatbots and AI agents.",
+  "description": "Portuguese date parser and words-to-numbers parser for Brazilian Portuguese (pt-BR) natural language text: \"amanhã às 15h\", \"daqui a meia hora\", \"mil e quinhentos reais\", \"meia dúzia\". For WhatsApp bots, chatbots and AI agents.",
   "keywords": [
     "portuguese",
     "brazilian-portuguese",
@@ -30,7 +30,12 @@
     "chrono",
     "ai-agent",
     "llm-tools",
-    "typescript"
+    "typescript",
+    "numeros-por-extenso",
+    "text-to-number",
+    "linguagem-natural",
+    "relative-date",
+    "agendamento"
   ],
   "license": "MIT",
   "author": "Rafael Rocha Ribeiro",
@@ -57,6 +62,7 @@
     "prepack": "npm run build"
   },
   "devDependencies": {
+    "@microsoft/recognizers-text-number": "^1.3.1",
     "chrono-node": "^2.10.3",
     "typescript": "^7.1.2"
   }

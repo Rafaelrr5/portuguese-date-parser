@@ -8,7 +8,7 @@ const ok: [string, number, string?][] = [
   ['uma dúzia e meia', 18], ['dez conto', 10, 'money'], ['trezentos pila', 300, 'money'], ['2k', 2000],
   ['três e meio', 3.5], ['cento e vinte reais e cinquenta centavos', 120.5, 'money'], ['5 mil', 5000],
   ['quinhentão', 500, 'money'], ['dezesseis', 16], ['catorze', 14], ['duas dúzias de ovos', 24],
-  ['um cento de salgados', 100], ['meio cento de coxinha', 50], ['5 reais e 50', 5.5, 'money'],
+  ['um cento de salgados', 100], ['meio cento de coxinha', 50], ['duas centenas', 200], ['5 reais e 50', 5.5, 'money'],
   ['dois reais e meio', 2.5, 'money'], ['cinquenta centavos', 0.5, 'money'], ['um milhão de reais', 1e6, 'money'],
   ['dois milhões e trezentos mil', 2.3e6], ['2 mil e 500', 2500], ['10%', 10, 'percent'], ['dez por cento', 10, 'percent'],
   ['uma pizza e meia', 1.5], ['1,234.56', 1234.56], ['R$ -50', -50, 'money'], ['cento e vinte e três', 123],
