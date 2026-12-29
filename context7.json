@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Portuguese Date Parser",
+  "description": "Parses dates, times, numbers and money written in Brazilian Portuguese free text, for Node.js and browsers. Reports ambiguous text with its possible readings instead of guessing.",
+  "excludeFolders": [
+    "src",
+    "test",
+    "benchmark"
+  ],
+  "rules": [
+    "Check result.status before using a value: it is 'ok', 'ambiguous' or 'none'.",
+    "When status is 'ambiguous', show result.options to the person and ask which one they meant.",
+    "Pass timeZone when the person is not in the America/Sao_Paulo time zone.",
+    "Use findNumbers for text with more than one quantity, such as an order."
+  ]
+}

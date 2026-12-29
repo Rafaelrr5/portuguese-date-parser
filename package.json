@@ -1,0 +1,63 @@
+{
+  "name": "portuguese-date-parser",
+  "version": "0.1.0",
+  "description": "Parse dates, times, numbers and money written in Brazilian Portuguese (pt-BR): \"amanhã às 15h\", \"sexta que vem\", \"mil e quinhentos reais\", \"meia dúzia\". Natural language parser for WhatsApp bots, chatbots and AI agents.",
+  "keywords": [
+    "portuguese",
+    "brazilian-portuguese",
+    "pt-br",
+    "ptbr",
+    "brazil",
+    "brasil",
+    "portugues",
+    "date-parser",
+    "natural-language",
+    "natural-language-date",
+    "nlp",
+    "parse-date",
+    "datetime",
+    "data",
+    "number-parser",
+    "words-to-numbers",
+    "numero-por-extenso",
+    "currency",
+    "money",
+    "brl",
+    "reais",
+    "whatsapp",
+    "whatsapp-bot",
+    "chatbot",
+    "chrono",
+    "ai-agent",
+    "llm-tools",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Rafael Rocha Ribeiro",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "benchmark": "node benchmark/run.ts",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "chrono-node": "^2.10.3",
+    "typescript": "^7.1.2"
+  }
+}
