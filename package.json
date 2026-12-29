@@ -65,5 +65,13 @@
     "@microsoft/recognizers-text-number": "^1.3.1",
     "chrono-node": "^2.10.3",
     "typescript": "^7.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rafaelrr5/portuguese-date-parser.git"
+  },
+  "homepage": "https://github.com/Rafaelrr5/portuguese-date-parser#readme",
+  "bugs": {
+    "url": "https://github.com/Rafaelrr5/portuguese-date-parser/issues"
   }
 }
